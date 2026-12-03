@@ -1040,7 +1040,7 @@ jobs:
               f"- Root variants (`{ksu_mode}`): [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra) (`_SukiSU.zip`) and [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) (`_KSUN.zip`).",
               f"- Manager APKs: [SukiSU-Nova arm64 APK]({sukisu_apk_url}) | {ksun_mgr_note}.",
               f"- [SUSFS](https://gitlab.com/simonpunk/susfs4ksu) {susfs_base} - magic mount, SUS_PATH / SUS_MOUNT / SUS_KSTAT / SUS_MAP, uname & cmdline spoofing, open redirect.",
-              "- Scheduler, memory, power & network: BORE, ADIOS, DAMON, curated suspend/wakeup optimisations (`opt`), NTSync, Droidspaces (`SYSVIPC` kABI-safe + ghost task), BBR/BBR3, TTL, IP set, Unicode bypass, and 6.12 CVE backports.",
+              "- Scheduler, memory, power & network: BORE, ADIOS, DAMON, curated suspend/wakeup optimisations (`opt`), NTSync, BBR/BBR3 (`fq` default), TTL, IP set, Unicode bypass, and 6.12 CVE backports (`ds: false` for Play Integrity).",
               "- [Baseband Guard](https://github.com/vc-teahouse/Baseband-guard) stays disabled, so [EFISP/bootloader-spoof](https://xdaforums.com/t/efisp-root-gbl-chainload-efisp-chainloader-for-oneplus-15.4786301/) chains keep working.",
               "",
               "## Verifying your download",
