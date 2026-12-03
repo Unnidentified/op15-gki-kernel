@@ -1058,7 +1058,7 @@ jobs:
               "",
               "## Flashing",
               "",
-              f"Back up stock `boot` and `init_boot` before flashing. If switching from SukiSU LKM (`init_boot` patched) to a `builtin` kernel, restore stock `init_boot` first. Flash the zip with [Kernel Flasher](https://github.com/fatalcoder524/KernelFlasher) or [Horizon Kernel Flasher](https://github.com/libxzr/HorizonKernelFlasher), reboot, then install the matching manager APK ([SukiSU-Nova]({sukisu_apk_url}) or {ksun_mgr_note}).",
+              f"Back up stock `boot` and `init_boot` before flashing. If switching from SukiSU LKM (`init_boot` patched) to a `builtin` kernel, restore stock `init_boot` first. Flash the zip with [Kernel Flasher](https://github.com/fatalcoder524/KernelFlasher) or [Horizon Kernel Flasher](https://github.com/libxzr/HorizonKernelFlasher), reboot, then install the matching manager APK ([SukiSU-Nova]({sukisu_apk_url}) or {ksun_mgr_note}). **Do not install any SUSFS module** (such as `susfs4ksu` or `.BRENE - SUSFS`): SUSFS {susfs_base} is already compiled into the kernel and handles spoofing natively; extra SUSFS modules can break Play Integrity.",
               "",
               "## Changelog",
               "",

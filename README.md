@@ -37,6 +37,7 @@ Back up stock `boot` and `init_boot` before flashing. If you are moving from an 
 3. Install the matching manager APK:
    - SukiSU-Ultra (`_SukiSU.zip`): [`SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk`](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v3.0.0/SukiSU_Nova_v3.0.0_35000-arm64-v8a-release.apk) ([all releases](https://github.com/SukiSU-Nova/SukiSU-Nova/releases))
    - KernelSU-Next (`_KSUN.zip`): `dev` UAPI v6 builds (such as `33646-6` in `v2.3.0-r3`) need the matching UAPI v6 manager APK from [KernelSU-Next Build Manager CI](https://github.com/KernelSU-Next/KernelSU-Next/actions/workflows/build-manager-ci.yml) (for `v2.3.0-r3`: [`manager` artifact in run `45046724918`](https://github.com/KernelSU-Next/KernelSU-Next/actions/runs/45046724918/artifacts/14763468590)). UAPI v5 builds use [`KernelSU_Next_v3.4.2_33355-release.apk`](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk).
+4. **Do not install any external SUSFS module** (such as `susfs4ksu` or `.BRENE - SUSFS`): SUSFS `v2.3.0` is already built into the kernel and performs hiding/spoofing natively; adding userspace SUSFS modules is unnecessary and can override `uname`/properties and break Play Integrity.
 
 ## Repository
 

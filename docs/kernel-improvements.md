@@ -10,6 +10,9 @@ Every toggle listed here is driven from [`configs/a16/OP15-COS17.json`](../confi
 | `KSUN` (`_KSUN.zip`) | `dev` (`KernelSU-Next/KernelSU-Next`) | In-tree KernelSU-Next with inline SUSFS hooks (`Inline (SuSFS)`) |
 | `susfs` | `true` (`c6788e2a21dc717beb7dd3a36b729b58bc909927`) | SUSFS `v2.3.0` (`SUS_PATH`, `SUS_MOUNT`, `SUS_KSTAT`, `SUS_MAP`, uname/cmdline spoof, open redirect) |
 
+> [!WARNING]
+> **Do not install any SUSFS userspace module** (e.g. `susfs4ksu`, `.BRENE - SUSFS`). The kernel already compiles SUSFS `v2.3.0` in-tree and handles hiding/spoofing itself; extra SUSFS modules can override `uname`/system properties and break Play Integrity.
+
 ## Compiler & Optimization
 
 | Toggle | Setting | Purpose |
