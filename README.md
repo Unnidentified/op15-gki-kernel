@@ -2,7 +2,7 @@
 
 Custom `android16-6.12.69` kernel for the OnePlus 15 (`CPH2747` / `SM8850`) built with SukiSU-Ultra and KernelSU-Next variants, SUSFS `v2.3.0`, BORE, ADIOS, DAMON, NTSync, and BBRv3.
 
-- **Tested device & OS**: OnePlus 15 (`CPH2747` / `OP611FL1`), **Android 17** (SDK `37`, security patch `2026-11-01`), **ColorOS 17.0** (`V17.0.0`, build `CPH2747_17.0.0.102(EX01)`, OTA `CPH2747_11_C.75`), running the `android16-6.12.69` GKI kernel.
+- **Tested device & OS**: OnePlus 15 (`CPH2747` / `OP611FL1`), **ColorOS 17.0** (build `CPH2747_17.0.0.102(EX01)`
 
 ## Included
 
