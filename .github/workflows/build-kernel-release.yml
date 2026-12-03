@@ -875,6 +875,7 @@ jobs:
           KSU_MODE_INPUT: ${{ inputs.ksu_mode }}
           CUSTOM_CHANGELOG: ${{ inputs.custom_changelog }}
           RUN_ID_VALUE: ${{ github.run_id }}
+          PRERELEASE_INPUT: ${{ inputs.prerelease }}
         run: |
           set -euo pipefail
           echo "=== Start building the release notes ==="
@@ -941,58 +942,23 @@ jobs:
               if kvar not in variant_names:
                   variant_names.append(kvar)
           title_variants = " / ".join(variant_names) if variant_names else "SukiSU-Ultra & KernelSU-Next"
-          release_title = f"OnePlus 15 (ColorOS 17) Kernel With {title_variants} & SUSFS {susfs_base}"
+          is_prerelease = os.environ.get("PRERELEASE_INPUT", "false").lower() == "true"
+          release_title = f"OnePlus 15 COS17 Kernel {new_tag}{' (prerelease)' if is_prerelease else ''}"
 
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_f:
               env_f.write(f"RELEASE_TITLE={release_title}\n")
 
           lines = [
-              f"# OnePlus 15 (ColorOS 17) Kernel {new_tag}",
-              "",
               f"Built: {now_utc} | Run: `{run_id}` | {ksu_summary_str} | SUSFS {susfs_base} | Tested on Android 17 (SDK 37) / ColorOS 17.0 (`CPH2747_17.0.0.102(EX01)`)",
               "",
-              "> [!NOTE]",
-              "> **Older releases (`v2.3.0-r2` – `v2.3.0-r4`)**: Those earlier releases enabled Droidspaces (`ds: true`: `CONFIG_DEVTMPFS=y` / `CONFIG_POSIX_MQUEUE=y`), which dropped Google Play Integrity to `MEETS_BASIC_INTEGRITY` only. `v2.3.0-r1` was unaffected, and `v2.3.0-r5`+ resolves this (`ds: false`).",
+              "## Changelog / Kernel contents",
               "",
-              f"## Built zips ({len(builds) or len(zip_files)})",
+              "```text",
+              changelog_text or "Initial release",
+              "- Older releases v2.3.0-r2 - v2.3.0-r4 enabled Droidspaces, which caused Google Play Integrity to fail. v2.3.0-r5+ resolves this.",
+              "```",
               "",
           ]
-
-          for data, _, zsha in builds:
-              dev = data.get("device", {})
-              kern = data.get("kernel", {})
-              art = data.get("artifact", {})
-              k = data.get("ksu", {})
-              kvar = k.get("variant") or ("SukiSU-Ultra" if k.get("type") == "SUKISU" else ("KernelSU-Next" if k.get("type") == "KSUN" else k.get("type", "KSU")))
-              kver = k.get("version") or "unknown"
-              zname = art.get("zip_name", "")
-              zurl = f"https://github.com/{repo_owner}/{repo_name}/releases/download/{new_tag}/{zname}"
-              lines.append(f"- [`{zname}`]({zurl}) - {dev.get('model')}, {dev.get('os_version')}, kernel `{kern.get('full_version')}`, **{kvar}** `{kver}`")
-              lines.append(f"  - `sha256: {zsha}`")
-
-          lines.extend(["", "## Tested on hardware", ""])
-          seen_tested = set()
-          tested_rows = []
-          for m in matrix_data:
-              key = (m.get("model"), m.get("os_version"))
-              if m.get("tested") and key not in seen_tested:
-                  seen_tested.add(key)
-                  tested_rows.append((m.get("model"), m.get("os_version"), m.get("tested")))
-          if tested_rows:
-              lines.extend(["| Profile | OS | What was verified |", "|---|---|---|"])
-              for m_model, m_os, m_note in tested_rows:
-                  lines.append(f"| `{m_model}` | {m_os} | {m_note} |")
-              lines.append("")
-
-          lines.extend([
-              "## Build provenance",
-              "",
-              "Every zip ships a `build-info.json` recording the exact kernel source commit, the SUSFS and root variant revisions, the toolchain, and the image/zip checksums.",
-              "",
-          ])
-          for _, info_name, _ in builds:
-              iurl = f"https://github.com/{repo_owner}/{repo_name}/releases/download/{new_tag}/{info_name}"
-              lines.append(f"- [`{info_name}`]({iurl})")
 
           import urllib.request
 
@@ -1037,37 +1003,41 @@ jobs:
           ksun_mgr_note = f"[KernelSU-Next CI manager (`{ksun_commit[:8]}`)]({ksun_ci_url}) (or [release APK]({ksun_apk_url}) for UAPI v5)" if ksun_ci_url else f"[KernelSU-Next Manager APK]({ksun_apk_url})"
 
           lines.extend([
-              "",
-              "## Kernel contents",
-              "",
+              f"- Do not install any SUSFS ksu module : SUSFS {susfs_base} is already compiled into the kernel and handles spoofing natively; extra SUSFS modules can break Play Integrity.",
               f"- Root variants (`{ksu_mode}`): [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra) (`_SukiSU.zip`) and [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) (`_KSUN.zip`).",
               f"- Manager APKs: [SukiSU-Nova arm64 APK]({sukisu_apk_url}) | {ksun_mgr_note}.",
               f"- [SUSFS](https://gitlab.com/simonpunk/susfs4ksu) {susfs_base} - magic mount, SUS_PATH / SUS_MOUNT / SUS_KSTAT / SUS_MAP, uname & cmdline spoofing, open redirect.",
               "- Scheduler, memory, power & network: BORE, ADIOS, DAMON, curated suspend/wakeup optimisations (`opt`), NTSync, BBR/BBR3 (`fq` default), TTL, IP set, Unicode bypass, and 6.12 CVE backports (`ds: false` for Play Integrity).",
               "- [Baseband Guard](https://github.com/vc-teahouse/Baseband-guard) stays disabled, so [EFISP/bootloader-spoof](https://xdaforums.com/t/efisp-root-gbl-chainload-efisp-chainloader-for-oneplus-15.4786301/) chains keep working.",
               "",
-              "## Verifying your download",
+              "## Already tested and booted!",
               "",
-              "Compare the checksum of the file you downloaded against the one listed above:",
-              "",
-              "```sh",
-              "sha256sum <your-zip>.zip",
-              "```",
-              "",
-              "A mismatch means a truncated or tampered download - do not flash it.",
-              "",
+          ])
+          seen_tested = set()
+          tested_rows = []
+          for m in matrix_data:
+              key = (m.get("model"), m.get("os_version"))
+              if m.get("tested") and key not in seen_tested:
+                  seen_tested.add(key)
+                  tested_rows.append((m.get("model"), m.get("os_version"), m.get("tested")))
+          if tested_rows:
+              lines.extend(["| Profile | OS | What was verified |", "|---|---|---|"])
+              for m_model, m_os, m_note in tested_rows:
+                  lines.append(f"| `{m_model}` | {m_os} | {m_note} |")
+              lines.append("")
+
+          lines.extend([
               "## Flashing",
               "",
-              f"Back up stock `boot` and `init_boot` before flashing. If switching from SukiSU LKM (`init_boot` patched) to a `builtin` kernel, restore stock `init_boot` first. Flash the zip with [Kernel Flasher](https://github.com/fatalcoder524/KernelFlasher) or [Horizon Kernel Flasher](https://github.com/libxzr/HorizonKernelFlasher), reboot, then install the matching manager APK ([SukiSU-Nova]({sukisu_apk_url}) or {ksun_mgr_note}). **Do not install any SUSFS module** (such as `susfs4ksu` or `.BRENE - SUSFS`): SUSFS {susfs_base} is already compiled into the kernel and handles spoofing natively; extra SUSFS modules can break Play Integrity.",
+              "Every zip ships a `build-info.json` recording the exact kernel source commit, the SUSFS and root variant revisions, the toolchain, and the image/zip checksums, so verify before flashing the file you have is the correct one!",
               "",
-              "## Changelog",
+          ])
+          for _, info_name, _ in builds:
+              iurl = f"https://github.com/{repo_owner}/{repo_name}/releases/download/{new_tag}/{info_name}"
+              lines.append(f"- [`{info_name}`]({iurl})")
+          lines.extend([
               "",
-              "```text",
-              changelog_text or "Initial release",
-              "```",
-              "",
-              "### Previous Releases",
-              f"See the [Releases page](https://github.com/{repo_owner}/{repo_name}/releases).",
+              "Back up stock `boot` and `init_boot` before flashing. Then, flash the kernel through your custom recovery of choice or just flash the boot `.img` through bootloader. (`adb reboot bootloader` -> `fastboot flash boot xxxxxx.img`)",
           ])
 
           pathlib.Path("release_notes.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
