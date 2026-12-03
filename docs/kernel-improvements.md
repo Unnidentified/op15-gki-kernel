@@ -1,6 +1,6 @@
 # Kernel Improvements (`OP15-COS17` · `android16-6.12.69`)
 
-Every toggle listed here is driven from [`configs/a16/OP15-COS17.json`](../configs/a16/OP15-COS17.json) and applied inside [`.github/actions/build-kernel/action.yml`](../.github/actions/build-kernel/action.yml).
+Every toggle listed here is driven from [`configs/a16/OP15-COS17.json`](../configs/a16/OP15-COS17.json) and applied inside [`.github/actions/build-kernel/action.yml`](../.github/actions/build-kernel/action.yml). Verified on OnePlus 15 (`CPH2747`), **Android 17** (SDK `37`, security patch `2026-11-01`), **ColorOS 17.0** (`V17.0.0`, `CPH2747_17.0.0.102(EX01)` / `CPH2747_11_C.75`). Note: older releases `v2.3.0-r2` through `v2.3.0-r4` had `ds: true` enabled and dropped Play Integrity to `MEETS_BASIC_INTEGRITY` only; `v2.3.0-r5`+ fixes this (`ds: false`).
 
 ## Root Variants & SUSFS
 

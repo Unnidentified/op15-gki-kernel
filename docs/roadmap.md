@@ -1,6 +1,6 @@
 # Roadmap
 
-Completed baseline and next improvements for the `OP15-COS17` (`android16-6.12.69`) SukiSU-Ultra & KernelSU-Next + SUSFS `v2.3.0` builds.
+Completed baseline and next improvements for the `OP15-COS17` (`android16-6.12.69` GKI) SukiSU-Ultra & KernelSU-Next + SUSFS `v2.3.0` builds, tested on OnePlus 15 (`CPH2747`) running **Android 17** (SDK `37`) / **ColorOS 17.0** (`V17.0.0`, `CPH2747_17.0.0.102(EX01)` / `CPH2747_11_C.75`).
 
 ## Verified Baseline
 

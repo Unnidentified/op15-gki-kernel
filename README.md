@@ -1,6 +1,8 @@
 # OnePlus 15 (ColorOS 17) Kernel
 
-Custom `android16-6.12.69` kernel for the OnePlus 15 (`SM8850`) running ColorOS 17, built with SukiSU-Ultra and KernelSU-Next variants, SUSFS `v2.3.0`, BORE, ADIOS, DAMON, NTSync, and BBRv3.
+Custom `android16-6.12.69` kernel for the OnePlus 15 (`CPH2747` / `SM8850`) built with SukiSU-Ultra and KernelSU-Next variants, SUSFS `v2.3.0`, BORE, ADIOS, DAMON, NTSync, and BBRv3.
+
+- **Tested device & OS**: OnePlus 15 (`CPH2747` / `OP611FL1`), **Android 17** (SDK `37`, security patch `2026-11-01`), **ColorOS 17.0** (`V17.0.0`, build `CPH2747_17.0.0.102(EX01)`, OTA `CPH2747_11_C.75`), running the `android16-6.12.69` GKI kernel.
 
 ## Included
 
@@ -14,14 +16,17 @@ Custom `android16-6.12.69` kernel for the OnePlus 15 (`SM8850`) running ColorOS 
 - `CONFIG_LIST_HARDENED=y` and 6.12 security backports
 - Baseband Guard kept off (`bbg: false`) for EFISP compatibility
 
-Built and booted on ColorOS 17 (`OP15-COS17`). See [docs](docs/README.md) for configuration notes and the patch list.
+Tested and booted on OnePlus 15 (`CPH2747`), **Android 17** (SDK `37`), **ColorOS 17.0** (`CPH2747_17.0.0.102(EX01)` / `CPH2747_11_C.75`). See [docs](docs/README.md) for configuration notes and the patch list.
 
 ## Releases
 
-Each release is tagged by SUSFS version and revision (for example `v2.3.0-r2`) and ships both root variants alongside their provenance records:
+Each release is tagged by SUSFS version and revision (for example `v2.3.0-r5`) and ships both root variants, their provenance records, and AVB-repacked `.img` boot images:
 
-- `OP15-COS17_android16-6.12.69-SuSFS_v2.3.0-r2_SukiSU.zip` + `OP15-COS17_A16_SukiSU_build-info.json`
-- `OP15-COS17_android16-6.12.69-SuSFS_v2.3.0-r2_KSUN.zip` + `OP15-COS17_A16_KSUN_build-info.json`
+- `OP15-COS17_android16-6.12.69-SuSFS_v2.3.0-r5_SukiSU.zip` / `_SukiSU-boot.img` + `OP15-COS17_A16_SukiSU_build-info.json`
+- `OP15-COS17_android16-6.12.69-SuSFS_v2.3.0-r5_KSUN.zip` / `_KSUN-boot.img` + `OP15-COS17_A16_KSUN_build-info.json`
+
+> [!WARNING]
+> **Play Integrity note for older releases (`v2.3.0-r2` – `v2.3.0-r4`)**: Releases `v2.3.0-r2`, `v2.3.0-r3`, and `v2.3.0-r4` enabled Droidspaces (`ds: true`: `CONFIG_DEVTMPFS=y`, `CONFIG_POSIX_MQUEUE=y`, `CONFIG_USER_NS=y`), which causes Google Play Integrity to drop from `MEETS_STRONG_INTEGRITY` to `MEETS_BASIC_INTEGRITY` only. `v2.3.0-r1` was unaffected, and **`v2.3.0-r5`+ restores full `MEETS_BASIC_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` / `MEETS_STRONG_INTEGRITY`** (`ds: false`).
 
 ## Flashing
 

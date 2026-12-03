@@ -1,6 +1,6 @@
 # Documentation
 
-Notes behind the `OP15-COS17` (`android16-6.12.69`) kernel build, CI gates, and hardware verification.
+Notes behind the `OP15-COS17` (`android16-6.12.69`) kernel build, CI gates, and hardware verification on OnePlus 15 (`CPH2747`), **Android 17** (SDK `37`), **ColorOS 17.0** (`V17.0.0`, `CPH2747_17.0.0.102(EX01)` / `CPH2747_11_C.75`).
 
 - [Kernel improvements](kernel-improvements.md): Upstream patches and compiler options applied at build time, plus rejected/skipped options and their reasons.
 - [Roadmap](roadmap.md): Remaining build, CI, and hardware testing milestones.
