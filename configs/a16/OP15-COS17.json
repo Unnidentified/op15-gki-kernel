@@ -23,7 +23,7 @@
   "susfs": true,
   "susfs_hash": "c6788e2a21dc717beb7dd3a36b729b58bc909927",
   "opt": true,
-  "ds": true,
+  "ds": false,
   "bbg": false,
   "bbr": true,
   "bbr3": true,

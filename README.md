@@ -1,6 +1,6 @@
 # OnePlus 15 (ColorOS 17) Kernel
 
-Custom `android16-6.12.69` kernel for the OnePlus 15 (`SM8850`) running ColorOS 17, built with SukiSU-Ultra and KernelSU-Next variants, SUSFS `v2.3.0`, BORE, ADIOS, DAMON, NTSync, Droidspaces, and BBRv3.
+Custom `android16-6.12.69` kernel for the OnePlus 15 (`SM8850`) running ColorOS 17, built with SukiSU-Ultra and KernelSU-Next variants, SUSFS `v2.3.0`, BORE, ADIOS, DAMON, NTSync, and BBRv3.
 
 ## Included
 
@@ -8,7 +8,7 @@ Custom `android16-6.12.69` kernel for the OnePlus 15 (`SM8850`) running ColorOS 
 - [SUSFS](https://gitlab.com/simonpunk/susfs4ksu) (`v2.3.0`, pinned at `c6788e2a21dc717beb7dd3a36b729b58bc909927`)
 - BORE CPU scheduler (2 ms sub-tick base slice), ADIOS I/O scheduler, MGLRU (1000 ms working-set `min_ttl_ms`), and DAMON memory reclaim
 - Curated power, memory, and compositing patches (`opt`: `dma-buf` sysfs stats kobject bypass, `watermark_boost_factor=0`, `alarmtimer` min wakeup timeout, `s2idle` redundant wake suppression, PCI `PME_TIMEOUT=4000`)
-- NTSync (`CONFIG_NTSYNC=y`) and Droidspaces (`CONFIG_SYSVIPC=y` kABI-safe union, `CONFIG_PID_NS=y`, `CONFIG_USER_NS=y`, `CONFIG_POSIX_MQUEUE=y`, `oplus_bsp_midas` ghost-task guard)
+- NTSync (`CONFIG_NTSYNC=y`); Droidspaces kept off (`ds: false`) because `CONFIG_DEVTMPFS=y` and `CONFIG_POSIX_MQUEUE=y` drop Play Integrity (`MEETS_DEVICE_INTEGRITY`/`MEETS_STRONG_INTEGRITY`) to `MEETS_BASIC_INTEGRITY` only
 - Clang `-O2 -mcpu=oryon-1 -mno-outline` with AutoFDO (supports custom `kernel.afdo` URL/SHA-256 override) and MLGO (`lto: none`)
 - BBRv3, TTL/HL target, `IP_SET`, IPv6 NAT, and Unicode filename fixes
 - `CONFIG_LIST_HARDENED=y` and 6.12 security backports

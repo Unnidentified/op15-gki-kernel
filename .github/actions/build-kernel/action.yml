@@ -2507,7 +2507,10 @@ runs:
         
         echo "Patch to fix kernel panic caused by oplus_bsp_midas"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/droidspaces/0001-Return-ghost-task-if-task-is-null-and-is-requested-b.patch"
-        
+
+        # Note: CONFIG_DEVTMPFS=y and CONFIG_POSIX_MQUEUE=y (required by Droidspaces)
+        # expose `nodev devtmpfs` / `nodev mqueue` in /proc/filesystems and cause
+        # Play Integrity to drop to MEETS_BASIC_INTEGRITY only; OP15-COS17 keeps ds=false.
         cat >> "$COMMON_KERNEL_FOLDER/arch/arm64/configs/gki_defconfig" <<EOF
         CONFIG_SYSVIPC=y
         CONFIG_DEVTMPFS=y
@@ -2993,6 +2996,16 @@ runs:
         audit "${OP_BBR3:-false}"    TCP_CONG_BBR3      "BBRv3 congestion control"
         audit "${OP_BBR3:-false}"    DEFAULT_BBR3       "Default TCP = bbr3"
         audit "${OP_BBR3:-false}"    DEFAULT_FQ         "Default qdisc = fq"
+        if [ "${OP_DS:-false}" != "true" ]; then
+          for sym in DEVTMPFS POSIX_MQUEUE USER_NS; do
+            if grep -q "^CONFIG_${sym}=y" "$OUT/.config"; then
+              echo "::error::CONFIG_${sym}=y in resolved config, but ds is off (breaks Play Integrity DEVICE/STRONG)"
+              audit_failed=1
+            else
+              echo "   OK      Play Integrity guard: CONFIG_${sym} is off"
+            fi
+          done
+        fi
         if [ "${OP_OPT:-false}" = "true" ] && [ "$KERNEL_VER" = "6.12" ]; then
           for sym in PM_ADVANCED_DEBUG KUNIT_DEBUGFS PTDUMP_STAGE2_DEBUGFS RUST_OVERFLOW_CHECKS; do
             if grep -q "^CONFIG_${sym}=y" "$OUT/.config"; then
