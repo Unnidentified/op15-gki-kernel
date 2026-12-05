@@ -28,4 +28,4 @@ If you edit GitHub Actions workflows or composite actions, also validate YAML sy
 
 - Place new kernel patches under `.github/actions/build-kernel/patches/` with valid unified diff headers (`--- ` / `+++ ` or `diff --git `).
 - Any change affecting exported symbols must be checked with `scripts/kmi-check.py` against `gki/aarch64/abi.stg` so stock ColorOS 17 vendor modules continue to load.
-- Follow the naming and release structure in [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md).
+- Follow the naming and release structure in [`docs/conventions.md`](docs/conventions.md).

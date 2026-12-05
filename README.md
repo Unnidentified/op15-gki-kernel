@@ -33,9 +33,9 @@ Back up stock `boot` and `init_boot` before flashing. If you are moving from an 
 - [`configs/a16/OP15-COS17.json`](configs/a16/OP15-COS17.json): device profile and feature toggles
 - [`manifests/a16/oneplus_15_6.12.69_gki_w.xml`](manifests/a16/oneplus_15_6.12.69_gki_w.xml): pinned GKI 6.12.69 manifest
 - [`.github/workflows/`](.github/workflows/build-kernel-release.yml): build, release, cache, and CI check workflows
-- [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md): toggles, patches, verification gates, rejected options, and roadmap
-- [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md): release tag, title, asset naming, and release-notes format
-- [`docs/CHANGELOG.md`](docs/CHANGELOG.md): release history from `v2.3.0-r1` to `v2.3.0-r5`
+- [`docs/configuration.md`](docs/configuration.md): toggles, patches, verification gates, rejected options, and roadmap
+- [`docs/conventions.md`](docs/conventions.md): release tag, title, asset naming, and release-notes format
+- [`docs/changelog.md`](docs/changelog.md): release history from `v2.3.0-r1` to `v2.3.0-r5`
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): local checks and policy invariants
 - [`LICENSE`](LICENSE): GNU General Public License v2.0
 

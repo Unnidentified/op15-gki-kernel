@@ -5,7 +5,7 @@ Updates across the OnePlus 15 (`CPH2747`) kernel tree and CI workflows, tested o
 ## `v2.3.0-r5` (Latest)
 
 - **Play Integrity Fix (`ds: false`)**: Hardware-bisected the `v2.3.0-r2`–`v2.3.0-r4` Play Integrity drop (`MEETS_STRONG_INTEGRITY` -> `MEETS_BASIC_INTEGRITY` only on both `_SukiSU` and `_KSUN`) to `ds: true` (`CONFIG_DEVTMPFS=y` and `CONFIG_POSIX_MQUEUE=y`, which expose `nodev devtmpfs` and `nodev mqueue` in `/proc/filesystems`). Disabled `ds: false` in `OP15-COS17.json`, added a resolved `.config` Play Integrity guard in `build-kernel/action.yml`, and enforced `ds=false` in `ci-checks.yml`. Verified `MEETS_BASIC_INTEGRITY`, `MEETS_DEVICE_INTEGRITY`, and `MEETS_STRONG_INTEGRITY` passing on both `_SukiSU` and `_KSUN`.
-- **Direct Boot Images & Release Conventions**: Published AVB-repacked `-boot.img` images alongside both `.zip` variants, standardized release titles (`OnePlus 15 COS17 Kernel <tag>`), documented `docs/CONVENTIONS.md`, and added warnings against installing external SUSFS userspace modules.
+- **Direct Boot Images & Release Conventions**: Published AVB-repacked `-boot.img` images alongside both `.zip` variants, standardized release titles (`OnePlus 15 COS17 Kernel <tag>`), documented `docs/conventions.md`, and added warnings against installing external SUSFS userspace modules.
 
 ## `v2.3.0-r4` (Prerelease — Play Integrity affected by `ds: true`)
 

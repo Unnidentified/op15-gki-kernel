@@ -12,7 +12,7 @@ Every kernel toggle is driven by [`configs/a16/OP15-COS17.json`](../configs/a16/
 |---|---|---|
 | `SUKISU` (`_SukiSU.zip`) | `builtin` (`SukiSU-Ultra/SukiSU-Ultra`) | In-tree SukiSU-Ultra with LSM hook registration (`sukisu-lsm-count-6.12.patch`, `sukisu-builtin-lsm-id.patch`) |
 | `KSUN` (`_KSUN.zip`) | `KernelSU-Next/KernelSU-Next` | In-tree KernelSU-Next with inline SUSFS hooks (`Inline (SuSFS)`) |
-| `susfs` | `true` (`c6788e2a21dc717beb7dd3a36b729b58bc909927`) | SUSFS `v2.3.0` (`SUS_PATH`, `SUS_MOUNT`, `SUS_KSTAT`, `SUS_MAP`, uname/cmdline spoof, open redirect) |
+| `susfs` | `true` (`c6788e2a21dc717beb7dd3a36b729b58bc909927`) | SUSFS `v2.3.0` (`SUS_PATH`, `SUS_MOUNT`, `SUS_KSTAT`, `SUS_MAP`, uname/cmdline spoof, open redirect); auto-enables `hide_sus_mnts_for_non_su_procs` at `boot_completed` (`susfs-auto-hide-mnts-boot-completed.patch`) unless userspace sets it explicitly |
 
 > [!WARNING]
 > **Do not install any external SUSFS userspace module** (such as `susfs4ksu` or `.BRENE - SUSFS`). The kernel already compiles SUSFS `v2.3.0` in-tree and handles hiding/spoofing natively; external modules can override `uname` or system properties and break Play Integrity.
