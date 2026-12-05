@@ -2,7 +2,12 @@
 
 Updates across the OnePlus 15 (`CPH2747`) kernel tree and CI workflows, tested on **Android 17** (SDK `37`, security patch `2026-11-01`), **ColorOS 17.0** (`V17.0.0`, `CPH2747_17.0.0.102(EX01)` / `CPH2747_11_C.75`), `android16-6.12.69` GKI.
 
-## `v2.3.0-r5` (Latest)
+## `v2.3.0-r6` (Latest)
+
+- **SUSFS Auto-Hide Mounts at `boot_completed`**: Added `susfs-auto-hide-mnts-boot-completed.patch`, `ksun-susfs-v2.3.0-auto-hide-mnts.patch`, and `sukisu-susfs-auto-hide-mnts.patch` so `hide_sus_mnts_for_non_su_procs` stays off during early boot for Zygisk mount discovery and enables automatically on `on_boot_completed()` unless explicitly set by userspace. Hardware-verified on `CPH2747` (`KernelSU-Next 33646`) with `ReZygisk`, `Vector`, `hybrid_mount`, `ViPER4Android-RE-AIDL` (`umount_modules: false` default), `Revolut`, and Google Play Integrity (`MEETS_BASIC_INTEGRITY`, `MEETS_DEVICE_INTEGRITY`, `MEETS_STRONG_INTEGRITY`) passing without external SUSFS modules; `SukiSU-Ultra 34692` compiled cleanly with the same hook.
+- **Documentation Naming**: Renamed `docs/` files to lowercase (`configuration.md`, `conventions.md`, `changelog.md`) and updated repository links.
+
+## `v2.3.0-r5`
 
 - **Play Integrity Fix (`ds: false`)**: Hardware-bisected the `v2.3.0-r2`–`v2.3.0-r4` Play Integrity drop (`MEETS_STRONG_INTEGRITY` -> `MEETS_BASIC_INTEGRITY` only on both `_SukiSU` and `_KSUN`) to `ds: true` (`CONFIG_DEVTMPFS=y` and `CONFIG_POSIX_MQUEUE=y`, which expose `nodev devtmpfs` and `nodev mqueue` in `/proc/filesystems`). Disabled `ds: false` in `OP15-COS17.json`, added a resolved `.config` Play Integrity guard in `build-kernel/action.yml`, and enforced `ds=false` in `ci-checks.yml`. Verified `MEETS_BASIC_INTEGRITY`, `MEETS_DEVICE_INTEGRITY`, and `MEETS_STRONG_INTEGRITY` passing on both `_SukiSU` and `_KSUN`.
 - **Direct Boot Images & Release Conventions**: Published AVB-repacked `-boot.img` images alongside both `.zip` variants, standardized release titles (`OnePlus 15 COS17 Kernel <tag>`), documented `docs/conventions.md`, and added warnings against installing external SUSFS userspace modules.

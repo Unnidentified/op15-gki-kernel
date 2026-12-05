@@ -35,7 +35,7 @@ Back up stock `boot` and `init_boot` before flashing. If you are moving from an 
 - [`.github/workflows/`](.github/workflows/build-kernel-release.yml): build, release, cache, and CI check workflows
 - [`docs/configuration.md`](docs/configuration.md): toggles, patches, verification gates, rejected options, and roadmap
 - [`docs/conventions.md`](docs/conventions.md): release tag, title, asset naming, and release-notes format
-- [`docs/changelog.md`](docs/changelog.md): release history from `v2.3.0-r1` to `v2.3.0-r5`
+- [`docs/changelog.md`](docs/changelog.md): release history from `v2.3.0-r1` to `v2.3.0-r6`
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): local checks and policy invariants
 - [`LICENSE`](LICENSE): GNU General Public License v2.0
 
