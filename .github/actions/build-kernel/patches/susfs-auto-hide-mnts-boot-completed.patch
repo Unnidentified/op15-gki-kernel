@@ -1,0 +1,57 @@
+From: op15-gki-kernel maintainers
+Subject: [PATCH] susfs: auto-enable hide_sus_mnts_for_non_su_procs on boot_completed
+
+Enable susfs_is_hide_sus_mnts_for_non_su_procs_enabled automatically when
+KernelSU reports boot_completed, unless userspace explicitly configured
+CMD_SUSFS_HIDE_SUS_MNTS_FOR_NON_SU_PROCS earlier. Keeps the static key off
+during early boot / Zygisk discovery while hiding non-umounted KSU/module
+mounts (>= DEFAULT_KSU_MNT_ID) from apps without needing a companion SUSFS
+module.
+
+--- a/fs/susfs.c
++++ b/fs/susfs.c
+@@ -427,6 +427,7 @@ DEFINE_STATIC_KEY_FALSE(susfs_is_hide_sus_mnts_for_non
+ // - Default to false now so zygisk can pick up the sus mounts without the need to turn it off manually in post-fs-data stage
+ //   otherwise user needs to turn it on in post-fs-data stage and turn it off in boot-completed stage
+ DEFINE_STATIC_KEY_FALSE(susfs_is_hide_sus_mnts_for_non_su_procs_enabled);
++static bool susfs_hide_sus_mnts_user_overridden;
+ 
+ void susfs_set_hide_sus_mnts_for_non_su_procs(void __user **user_info) {
+ 	struct st_susfs_hide_sus_mnts_for_non_su_procs info = {0};
+@@ -435,6 +436,8 @@ void susfs_set_hide_sus_mnts_for_non_su_procs(void __u
+ 		info.err = -EFAULT;
+ 		goto out_copy_to_user;
+ 	}
++
++	susfs_hide_sus_mnts_user_overridden = true;
+ 	
+ 	if (info.enabled) {
+ 		static_branch_enable(&susfs_is_hide_sus_mnts_for_non_su_procs_enabled);
+@@ -449,6 +452,15 @@ out_copy_to_user:
+ 		info.err = -EFAULT;
+ 	}
+ 	SUSFS_LOGI("CMD_SUSFS_HIDE_SUS_MNTS_FOR_NON_SU_PROCS -> ret: %d\n", info.err);
++}
++
++void susfs_auto_enable_hide_sus_mnts(void) {
++	if (susfs_hide_sus_mnts_user_overridden)
++		return;
++	if (!static_key_enabled(&susfs_is_hide_sus_mnts_for_non_su_procs_enabled)) {
++		static_branch_enable(&susfs_is_hide_sus_mnts_for_non_su_procs_enabled);
++		SUSFS_LOGI("auto-enabled hide_sus_mnts_for_non_su_procs on boot_completed\n");
++	}
+ }
+ #endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+ 
+--- a/include/linux/susfs.h
++++ b/include/linux/susfs.h
+@@ -206,6 +206,9 @@ void susfs_set_hide_sus_mnts_for_non_su_procs(void __u
+ /* sus_mount */
+ #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+ void susfs_set_hide_sus_mnts_for_non_su_procs(void __user **user_info);
++void susfs_auto_enable_hide_sus_mnts(void);
++#else
++static inline void susfs_auto_enable_hide_sus_mnts(void) {}
+ #endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+ 
+ /* sus_kstat */

@@ -1473,6 +1473,11 @@ runs:
         fi
         cp "$SUSFS_FOLDER/kernel_patches/fs/"* "$COMMON_KERNEL_FOLDER/fs/"
         cp "$SUSFS_FOLDER/kernel_patches/include/linux/"* "$COMMON_KERNEL_FOLDER/include/linux/"
+        auto_hide_patch="${GITHUB_ACTION_PATH}/patches/susfs-auto-hide-mnts-boot-completed.patch"
+        if [ -f "$auto_hide_patch" ]; then
+          patch -p1 --batch --forward -d "$COMMON_KERNEL_FOLDER" < "$auto_hide_patch"
+          echo " Applied SUSFS auto-hide-mnts on boot_completed patch"
+        fi
         
         susfs_version=$(grep '#define SUSFS_VERSION' "$COMMON_KERNEL_FOLDER/include/linux/susfs.h" | awk -F'"' '{print $2}')
         echo "SUSVER=$susfs_version" >> $GITHUB_ENV
@@ -1624,6 +1629,13 @@ runs:
                 patch -p1 --batch --forward < "$KERNEL_PATCHES_FOLDER/next/susfs_fix_patches/$susfs_version/overwrite_hook_mode.patch"
                 echo "Patching KSU_TOOLKIT Support for SusFS kernel"
                 patch -p1 --batch --forward < "$KERNEL_PATCHES_FOLDER/next/susfs_fix_patches/$susfs_version/ksu_toolkit.patch"
+              fi
+              if [ -f "./kernel/runtime/boot_event.c" ] && [ -f "${GITHUB_ACTION_PATH}/patches/ksun-susfs-v2.3.0-auto-hide-mnts.patch" ]; then
+                patch -p1 --batch --forward < "${GITHUB_ACTION_PATH}/patches/ksun-susfs-v2.3.0-auto-hide-mnts.patch"
+                echo " Applied KernelSU-Next auto-hide-mnts on boot_completed patch"
+              elif [ -f "./kernel/runtime/ksud.c" ] && [ -f "${GITHUB_ACTION_PATH}/patches/sukisu-susfs-auto-hide-mnts.patch" ]; then
+                patch -p1 --batch --forward < "${GITHUB_ACTION_PATH}/patches/sukisu-susfs-auto-hide-mnts.patch"
+                echo " Applied SukiSU-Ultra auto-hide-mnts on boot_completed patch"
               fi
               if [[ "${KSUVER:-0}" -gt 30000 ]] && [[ "${{ env.KERNEL_VER }}" == "6.12" ]] && [ -f "./kernel/Kbuild" ]; then
                 if ! grep -qF ' -I$(KSU_KERNEL_DIR)/include/uapi' ./kernel/Kbuild; then
